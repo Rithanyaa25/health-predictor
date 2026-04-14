@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            margin: auto;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🩺 AI Health Disease Prediction</h1>
+
+<form action="/predict" method="post">
+
+    <label>Age:</label><br>
+    <input type="number" name="age" required><br><br>
+
+    <label>Gender:</label><br>
+    <select name="gender">
+        <option>Male</option>
+        <option>Female</option>
+    </select><br><br>
+
+    <label>Blood Pressure:</label><br>
+    <select name="bp">
+        <option>High</option>
+        <option>Normal</option>
+        <option>Low</option>
+    </select><br><br>
+
+    <button type="submit">Predict</button>
+
+</form>
+
+<br>
+
+<!-- Disease Output -->
+{% if diseases %}
+    <h2>🧠 Predicted Diseases:</h2>
+    <ul>
+        {% for d in diseases %}
+            <li>{{ d }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<!-- Advice Output -->
+{% if advice %}
+    <h2>💡 Medical Advice:</h2>
+    <ul>
+        {% for a in advice %}
+            <li>{{ a }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+</body>
+</html>
